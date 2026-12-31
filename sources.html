@@ -4,223 +4,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BRS Aerospace | Sources</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --black: #000000;
-    --panel: #0b0b0b;
-    --line: #222222;
-    --text: #f2f2f2;
-    --muted: #a0a0a0;
-    --red: #e10600;
-    --max: 1280px;
-    --head: "Barlow Condensed", "Arial Narrow", sans-serif;
-    --body: "Inter", system-ui, sans-serif;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { background: var(--black); color: var(--text); font-family: var(--body); font-weight: 300; line-height: 1.65; -webkit-font-smoothing: antialiased; }
-  a { color: inherit; text-decoration: none; }
-  img { max-width: 100%; display: block; }
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 40px; }
-
-  h1, h2, h3, .label, nav a, .btn { font-family: var(--head); text-transform: uppercase; letter-spacing: .08em; }
-  .label { color: var(--red); font-size: .9rem; font-weight: 600; letter-spacing: .25em; display: block; margin-bottom: 20px; }
-
-  /* NAV */
-  nav { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: background .3s; }
-  nav.scrolled { background: rgba(0,0,0,.92); border-bottom: 1px solid var(--line); }
-  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 80px; }
-  .logo { font-family: var(--head); font-weight: 700; font-size: 1.6rem; letter-spacing: .2em; }
-  .logo span { color: var(--red); }
-  @media (max-width: 520px) { .logo { font-size: 1.15rem; letter-spacing: .14em; } }
-  nav ul { list-style: none; display: flex; gap: 28px; }
-  .menu { display: none; background: none; border: 1px solid #555; color: #fff; font: 600 1rem var(--head); letter-spacing: .1em; text-transform: uppercase; padding: 8px 16px; cursor: pointer; }
-  a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-  section[id] { scroll-margin-top: 80px; }
-  nav ul a { font-size: .95rem; font-weight: 500; color: #cfcfcf; transition: color .2s; }
-  nav ul a:hover { color: var(--red); }
-
-  /* FULL-SCREEN SECTIONS */
-  .full { position: relative; min-height: 100vh; display: flex; align-items: flex-end; overflow: hidden; }
-  .full .bg { position: absolute; inset: 0; background: #111 center/cover no-repeat; }
-  .full .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.95) 0%, rgba(0,0,0,.35) 55%, rgba(0,0,0,.6) 100%); }
-  .full .wrap { position: relative; padding-bottom: 120px; width: 100%; }
-  .full h1 { font-size: clamp(3rem, 9vw, 7.5rem); font-weight: 700; line-height: .95; max-width: 1000px; }
-  .full h2 { font-size: clamp(2.4rem, 6vw, 5rem); font-weight: 700; line-height: 1; max-width: 900px; }
-  .full p { font-size: 1.15rem; color: #c8c8c8; max-width: 560px; margin: 24px 0 40px; }
-  /* Hero render: background color matches the render's backdrop so the edges blend */
-  .hero .bg { background: #181818; --h: min(88.63vw, 100vh); --fx: .5; --fy: .4; }
-  .hero .bg::before { content: ""; position: absolute; height: var(--h); width: calc(var(--h) * 1.1283);
-    left: calc((100% - var(--h) * 1.1283) * var(--fx)); top: calc((100% - var(--h)) * var(--fy));
-    background: url('images/hero.jpg') center / 100% 100% no-repeat;
-    /* fade all four edges of the render into the page so no seam shows */
-    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 13%, #000 93%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%);
-    -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(to right, transparent 0, #000 13%, #000 93%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%);
-    mask-composite: intersect; }
-  .hero .bg::after { background: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,.1) 40%, rgba(0,0,0,0) 70%, rgba(0,0,0,.5) 100%), radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.7) 100%); }
-  @media (min-aspect-ratio: 4/3) { .hero .bg { --fx: .94; --fy: .5; } }
-  @media (max-aspect-ratio: 3/4) { .hero .bg { --fy: .12; } }
-  .sar .bg { background: #111 url('images/sar.jpg') 70% 35% / cover no-repeat; }
-  .sar .bg::after { background: linear-gradient(to top, rgba(0,0,0,.95) 0%, rgba(0,0,0,.45) 40%, rgba(0,0,0,.05) 70%, rgba(0,0,0,.35) 100%); }
-  .sar { min-height: 100vh; }
-  .ph-note { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); color: #333; font-family: var(--head); letter-spacing: .2em; font-size: 1rem; z-index: 1; text-align: center; }
-
-  .btn { display: inline-block; padding: 16px 40px; border: 2px solid var(--text); font-weight: 600; font-size: 1rem; transition: all .25s; }
-  .btn:hover { background: var(--text); color: var(--black); }
-  .btn.red { border-color: var(--red); background: var(--red); color: #fff; }
-  .btn.red:hover { background: transparent; color: var(--red); }
-  .btns { display: flex; gap: 16px; flex-wrap: wrap; }
-
-  .scroll-cue { position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%); width: 1px; height: 56px; background: linear-gradient(var(--red), transparent); z-index: 2; }
-
-  /* STANDARD SECTIONS */
-  section.block { padding: 140px 0; border-top: 1px solid var(--line); }
-  section.block h2 { font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 700; line-height: 1; margin-bottom: 28px; max-width: 900px; }
-  .lead { font-size: 1.15rem; color: #bdbdbd; max-width: 680px; }
-
-  /* STATS */
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 80px; border-top: 1px solid var(--line); }
-  .stat { padding: 40px 40px 0 0; }
-  .stat + .stat { border-left: 1px solid var(--line); padding-left: 40px; }
-  .stat .num { font-family: var(--head); font-size: clamp(3rem, 6vw, 5rem); font-weight: 700; line-height: 1; }
-  .stat .num em { color: var(--red); font-style: normal; }
-  .stat p { color: var(--muted); margin-top: 12px; font-size: .95rem; }
-  .stat p a { text-decoration: underline; }
-  .stats + .note, .specs + .note { margin-top: 28px; }
-
-  /* SPECS TABLE */
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
-  .specs { width: 100%; border-collapse: collapse; margin-top: 8px; }
-  .lead + .specs { margin-top: 40px; }
-  .specs tr { border-bottom: 1px solid var(--line); }
-  .specs td { padding: 18px 0; font-size: 1rem; }
-  .specs td:first-child { font-family: var(--head); text-transform: uppercase; letter-spacing: .15em; color: var(--muted); font-size: .9rem; }
-  .specs td:last-child { text-align: right; font-weight: 500; }
-  .media { background: #111; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; color: #333; font-family: var(--head); letter-spacing: .2em; border: 1px solid var(--line); }
-
-  /* STEPS */
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); margin-top: 80px; border: 1px solid var(--line); }
-  .step { background: var(--black); padding: 48px 40px; transition: background .3s; }
-  .step:hover { background: var(--panel); }
-  .step .n { font-family: var(--head); color: var(--red); font-size: 1rem; letter-spacing: .2em; font-weight: 600; }
-  .step h3 { font-size: 1.8rem; margin: 16px 0 12px; font-weight: 600; }
-  .step p { color: var(--muted); }
-
-  /* VIDEO */
-  .video { position: relative; aspect-ratio: 16/9; margin-top: 64px; border: 1px solid var(--line); background: #0d0d0d; }
-  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-
-  /* STORY */
-  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; margin-top: 64px; }
-  .trio h3 { font-size: 1.5rem; font-weight: 600; margin-bottom: 10px; }
-  .trio p, .trio li { color: #a8a8a8; }
-
-  /* MODEL */
-  .model { position: relative; margin-top: 64px; border: 1px solid var(--line); }
-  .model img { width: 100%; height: auto; }
-  .pin { position: absolute; transform: translate(-50%,-50%); width: 30px; height: 30px; border-radius: 50%; background: var(--red); color: #fff; font: 600 1rem/30px var(--head); text-align: center; box-shadow: 0 0 0 4px rgba(225,6,0,.3); }
-  .callouts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 48px; margin-top: 40px; list-style: none; counter-reset: c; }
-  .callouts li { counter-increment: c; color: #a8a8a8; padding-left: 40px; position: relative; }
-  .callouts li::before { content: counter(c); position: absolute; left: 0; top: 2px; width: 26px; height: 26px; border-radius: 50%; background: var(--red); color: #fff; font: 600 .95rem/26px var(--head); text-align: center; }
-  .callouts strong { display: block; color: var(--text); font-weight: 500; }
-  .note { color: #a8a8a8; font-size: .9rem; margin-top: 20px; max-width: 800px; }
-  .full .tagline { position: absolute; right: 24px; bottom: 20px; margin: 0; font-size: .85rem; color: #c8c8c8; z-index: 2; }
-
-  /* PHOTOS */
-  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 32px; }
-  .shots .wide { grid-column: 1 / -1; }
-  .shots img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border: 1px solid var(--line); }
-  .shots .wide img { aspect-ratio: auto; max-width: 1000px; margin: 0 auto; border: 0; }
-  .shots figcaption { color: #a8a8a8; font-size: .95rem; margin-top: 10px; }
-  .shots .wide figcaption { text-align: center; }
-
-  /* BARS */
-  .bars { margin-top: 64px; max-width: 800px; }
-  .bars h3 { font-size: 1.3rem; font-weight: 600; margin-bottom: 20px; }
-  .bar { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 16px; margin-bottom: 12px; }
-  .bar span:first-child { font-size: .95rem; color: #cfcfcf; }
-  .bar div { display: flex; align-items: center; gap: 12px; }
-  .bar i { display: block; height: 28px; background: #555; }
-  .bar.best i { background: var(--red); }
-  .bar b { font-weight: 500; }
-
-  /* COMPARISON TABLES */
-  .scroll { overflow-x: auto; margin-top: 56px; }
-  .grid-table { width: 100%; min-width: 720px; border-collapse: collapse; }
-  .grid-table th, .grid-table td { text-align: left; vertical-align: top; padding: 16px 20px 16px 0; border-bottom: 1px solid var(--line); }
-  .grid-table thead th { font-family: var(--head); text-transform: uppercase; letter-spacing: .1em; font-weight: 600; }
-  .grid-table tbody th { font-weight: 400; color: #a8a8a8; }
-  .grid-table .us { color: #fff; font-weight: 500; }
-  .grid-table thead .us { color: #ff4a44; }
-  .sub { font-size: 1.8rem; font-weight: 600; margin-top: 88px; }
-  .sources { margin: 32px 0 0 20px; color: #a8a8a8; font-size: .95rem; }
-  .sources li { margin-bottom: 10px; overflow-wrap: anywhere; }
-  .sources a, .lead a, .note a { text-decoration: underline; }
-
-  /* TEAM */
-  .team { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; margin-top: 80px; }
-  .member { border-top: 1px solid var(--line); padding-top: 24px; }
-  .member h3 { font-size: 1.5rem; font-weight: 600; }
-  .member .role { color: var(--red); font-family: var(--head); text-transform: uppercase; letter-spacing: .2em; font-size: .85rem; }
-  .member p { color: var(--muted); font-size: .95rem; margin-top: 8px; }
-
-  /* FOOTER */
-  footer { border-top: 1px solid var(--line); padding: 64px 0; }
-  footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; }
-  footer p { color: var(--muted); font-size: .9rem; }
-  footer a:hover { color: var(--red); }
-
-  /* REVEAL ON SCROLL */
-  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 1s ease, transform 1s ease; }
-  .reveal.in { opacity: 1; transform: none; }
-
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
-  @media (max-width: 1000px) {
-    .wrap { padding: 0 24px; }
-    .menu { display: block; }
-    nav ul { display: none; }
-    nav.open { background: #000; }
-    nav.open ul { display: flex; flex-direction: column; gap: 0; position: absolute; top: 80px; left: 0; right: 0; background: #000; border-bottom: 1px solid var(--line); padding: 8px 24px 24px; }
-    nav.open ul a { display: block; padding: 12px 0; font-size: 1.1rem; }
-    .split { gap: 48px; }
-    .split > * { min-width: 0; }
-    .specs td:first-child { padding-right: 16px; letter-spacing: .08em; }
-    .grid-table { min-width: 0; font-size: .85rem; line-height: 1.45; }
-    .grid-table th, .grid-table td { padding: 12px 10px 12px 0; }
-    .grid-table thead th { letter-spacing: .03em; }
-    .team { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
-    .member h3 { font-size: 1.2rem; }
-    .pin { width: 22px; height: 22px; font-size: .8rem; line-height: 22px; }
-    .shots, .trio, .callouts, .split, .steps, .stats { grid-template-columns: 1fr; }
-    .stat + .stat { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
-    .stat { padding: 32px 0; }
-    section.block { padding: 96px 0; }
-  }
-</style>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<nav class="scrolled" style="position:static">
+<nav class="nav solid" aria-label="Main">
   <div class="wrap">
-    <a href="index.html" class="logo">BRS<span>.</span>AEROSPACE</a>
-    <a href="index.html" style="font-family:var(--head);text-transform:uppercase;letter-spacing:.08em">Back to Kestrel</a>
+    <a href="index.html" class="logo"><svg viewBox="2 10 60 29" aria-hidden="true"><path d="M2 24H28.4L28.8 18Q29.4 11.5 32 10 34.6 11.5 35.2 18L35.6 24H62V29L35.4 35.5 34.6 39H29.4L28.6 35.5 2 29Z" fill="currentColor"/></svg>BRS Aerospace</a>
+    <a class="back" href="index.html">Back to Kestrel</a>
   </div>
 </nav>
-<section class="block" style="border-top:0;padding-top:80px">
+<main class="page">
   <div class="wrap">
-    <span class="label">Sources</span>
-    <h2>Check our work</h2>
+    <h1>Check our work</h1>
     <ol class="sources">
       <li>Bregman, E. (2026). <em>Quantifying How Static Margin Affects Low-Cost Artificially Stabilized Flying Wings Under Varying Turbulence Intensities</em>. Mamaroneck High School. Source for all Kestrel test results, weights and airframe costs. <a href="results.html">Summary of the results</a></li>
       <li>Denver Gazette (Feb. 14, 2022). Study of Colorado search and rescue. <a href="https://www.denvergazette.com/?p=68533">denvergazette.com</a></li>
       <li>San Diego State University Aerospace Engineering, Group 6 (2026). Ember Eye: Wildfire and Coastal Search and Rescue UAV, senior design poster. <a href="https://aerospace.sdsu.edu/design-day/files/2026/ember_eye_poster.pdf">aerospace.sdsu.edu</a></li>
-      <li>Maverick Drone (2026). Autel EVO Lite 640T Enterprise price and flight time, for the thermal quadcopter cost in The Problem. <a href="https://www.maverickdrone.com/collections/all/products/autel-evo-lite-640t-enterprise">maverickdrone.com</a></li>
+      <li>Maverick Drone (2026). Autel EVO Lite 640T Enterprise price and flight time, for the thermal quadcopter cost in the Mission section. <a href="https://www.maverickdrone.com/collections/all/products/autel-evo-lite-640t-enterprise">maverickdrone.com</a></li>
       <li>AgEagle eBee X: flight time, wingspan and takeoff weight from the maker's brochure (<a href="https://eaglenxt.com/wp-content/uploads/2025/05/eBee-X-2025-brochure-US-LETTER.pdf">EagleNXT</a>); hand launch (<a href="https://advexure.com/products/ebee-x">Advexure</a>); Duet T thermal resolution (<a href="https://www.adorama.com/sf050027.html">Adorama</a>); price as listed by <a href="https://robotomated.com/explore/drone/ageagle-ebee-x">Robotomated</a>, since the maker quotes on request. 2026.</li>
       <li>Autel Dragonfish Standard: flight time, dimensions, takeoff weight and DG-T3 thermal resolution from the maker (<a href="https://www.autelpilot.com/pages/autel-dragonfish-series">Autel Robotics</a>); price with the T3 camera from <a href="https://www.dronenerds.com/collections/drones-enterprise-drones-autel-robotics-enterprise-autel-robotics-dragonfish/products/autel-dragonfish-7kg-triple-sensor">Drone Nerds</a>. 2026.</li>
       <li>Adorama (2026). Autel EVO Lite 640T thermal camera resolution. <a href="https://www.adorama.com/arevo64t79pr.html">adorama.com</a></li>
+      <li>Multirotor in the coverage comparison: Autel EVO Lite 640T flight time, 9.1 mm thermal lens and 640×512 resolution (<a href="https://www.adorama.com/arevo64t79pr.html">Adorama</a>); speeds of 10 m/s in Standard mode and 18 m/s at most (<a href="https://www.dslrpros.com/products/autel-evo-lite-640t-enterprise-standard-package">DSLRPros</a>). 2026.</li>
+      <li>DJI. Drone SAR Altitude Guide: pixels needed to detect, recognize and identify a person (Johnson's criteria, 79% probability), and a recommended 5 m/s search speed for a person lying down. <a href="https://enterprise-insights.dji.com/saraltitudeguideresult32">dji.com</a></li>
       <li>Cause IQ. Search and rescue organizations. <a href="https://causeiq.com/directory/search-and-rescue-organizations-list">causeiq.com</a></li>
       <li>National Volunteer Fire Council (2026). Fire service infographic. <a href="https://www.nvfc.org/wp-content/uploads/2026/02/2026-Fire-Service-Infographic.pdf">nvfc.org</a></li>
       <li>Federal Aviation Administration. Public Aircraft and Public Safety Operation FAQ. <a href="https://www.faa.gov/uas/public_safety_gov/public_safety_toolkit/Public_Aircraft-Public_Safety_Operation_CoW-COA_FAQ.pdf">faa.gov</a></li>
@@ -229,13 +38,23 @@
       <li>Parts prices for the planned payload and ground kit, from retailer listings (2026): thermal camera (<a href="https://www.ebay.com/str/fpvspeed/Cameras-Photo/_i.html">FPVspeed</a>), FPV camera (<a href="https://racedayquads.com/products/runcam-phoenix-2-special-edition-micro-1000tvl-cmos-4-3-16-9-ntsc-pal-fpv-camera">RaceDayQuads</a>), video transmitter (<a href="https://betafpv.com/collections/bfcm2026/products/a02-25-800mw-5-8g-vtx">BetaFPV</a>), camera switcher (<a href="https://pyrodrone.com/collections/new-products/products/vifly-cam-switcher">Pyrodrone</a>), video screen (<a href="https://www.getfpv.com/fpv/osd/eachine-7-lcd5802d-dvr-5-8ghz-40ch-fpv-monitor.html">GetFPV</a>), radio controller (<a href="https://www.racedayquads.com/products/radiomaster-pocket-edgetx-rc-transmitter-choose-version?aff=2">RaceDayQuads</a>). The thermal camera is the 640×512 model with a 9.1 mm lens.</li>
       <li>Example parts for the VTOL kit estimate (2026): lift motor (<a href="https://www.racedayquads.com/products/emax-eco-ii-2807-1300kv-motor">RaceDayQuads</a>), four-in-one speed controller (<a href="https://pyrodrone.com/collections/speedybee-products/products/speedybee-55a-3-6s-bls-4in1-esc-30x30mm">Pyrodrone</a>).</li>
       <li>Equipment prices for the funding estimate (2026): CNC router (<a href="https://www.sparkfun.com/shapeoko-5-pro-4x2.html">SparkFun</a>), 3D printer (<a href="https://us.store.bambulab.com/collections/p-series">Bambu Lab</a>).</li>
-      <li>Claude, an AI tool by Anthropic (2026), was used to help code and draft this website, find sources, and calculate the flight time, search area, cost and funding estimates. Two launch photos were sharpened with Real-ESRGAN, an AI upscaler. <a href="https://claude.ai">claude.ai</a></li>
+      <li>Claude, an AI tool by Anthropic (2026), was used to help code and draft this website, find sources, and calculate the flight time, search area, multirotor comparison, cost and funding estimates. Two launch photos were sharpened with Real-ESRGAN, an AI upscaler. <a href="https://claude.ai">claude.ai</a></li>
     </ol>
-    <h3 class="sub" id="legal">Flying it legally</h3>
-    <p class="lead" style="margin-top:16px">Volunteer teams fly under FAA Part 107: a certified remote pilot, a registered aircraft with Remote ID, and the aircraft kept within sight. The analog video link needs an amateur radio license, which covers unpaid use only. Paid crews will need a license-free digital link.</p>
-    <h3 class="sub">How we estimated</h3>
-    <p class="note">Flight time is an estimate calculated from our simulator's energy data. The scan rate assumes a 640×512 sensor with 12 µm pixels and a 9.1 mm lens, flown at 60 m and 17 m/s with no overlap between passes. The $42M upper limit is 20,790 organizations at $2,000 each. Parts cost is $1,358: the $344 airframe, cameras, video link, battery, screen and controller. The $20,000 funding figure is one CNC router ($3,550), two 3D printers ($549 each), parts for 10 aircraft ($1,358 each) and an allowance of about $1,770. The VTOL kit figures are estimates, not a tested design: about $175 in parts (four lift motors, a speed controller, propellers, booms and wiring), about 375 g of added weight, and a flight time reduced by that weight, the added drag and about two minutes of hover per flight.</p>
+    <h2 id="legal">Flying it legally</h2>
+    <p class="lead">Volunteer teams fly under FAA Part 107: a certified remote pilot, a registered aircraft with Remote ID, and the aircraft kept within sight. The analog video link needs an amateur radio license, which covers unpaid use only. Paid crews will need a license-free digital link.</p>
+    <h2 id="estimates">How we estimated</h2>
+    <p class="method">Flight time is an estimate calculated from our simulator's energy data. The scan rate assumes a 640×512 sensor with 12 µm pixels and a 9.1 mm lens, flown at 60 m and 17 m/s with no overlap between passes. The coverage comparison flies both aircraft over the same 1 km circle at 60 m with that same camera strip, about 51 m wide. Kestrel starts at 17 m/s on a 90-minute battery, the low end of our estimate, and you can raise it to its top speed of 25 m/s. Above 17 m/s we shorten its flight time to match the extra drag, down to about 31 minutes at 25 m/s. That is a calculation, not a measurement. The multirotor starts at 10 m/s, the top of its Standard mode, on the maker's maximum 40 minutes, and you can change its speed. Its flight time is held at 40 minutes at every speed, which favors the multirotor. Both fly out from the center and return to it, and each battery swap takes two minutes, which is our assumption. Wind and battery reserves are left out for both, and turns are treated as square corners. A person lying down is taken as 1.7 m long, and each thermal pixel covers about 7.9 cm of ground from 60 m. The $42M upper limit is 20,790 organizations at $2,000 each. Parts cost is $1,358: the $344 airframe, cameras, video link, battery, screen and controller. The $20,000 funding figure is one CNC router ($3,550), two 3D printers ($549 each), parts for 10 aircraft ($1,358 each) and an allowance of about $1,770. The VTOL kit figures are estimates, not a tested design: about $175 in parts (four lift motors, a speed controller, propellers, booms and wiring), about 375 g of added weight, and a flight time reduced by that weight, the added drag and about two minutes of hover per flight.</p>
   </div>
-</section>
+</main>
+<footer id="contact">
+  <div class="wrap">
+    <h2>Fly it with us</h2>
+    <a class="mail" href="mailto:brsaero42@gmail.com">brsaero42@gmail.com</a>
+    <div class="foot">
+      <a href="index.html" class="logo"><svg viewBox="2 10 60 29" aria-hidden="true"><path d="M2 24H28.4L28.8 18Q29.4 11.5 32 10 34.6 11.5 35.2 18L35.6 24H62V29L35.4 35.5 34.6 39H29.4L28.6 35.5 2 29Z" fill="currentColor"/></svg>BRS Aerospace</a>
+      <ul><li><a href="results.html">Test results</a></li><li><a href="sources.html">Sources</a></li><li>Conrad Challenge 2026–2027</li></ul>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
