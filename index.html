@@ -56,6 +56,11 @@
   </div></div>
 </header>
 
+<!-- VIDEO: put your YouTube ID in VIDEO_ID near the bottom of this file. This section stays hidden until then. -->
+<section id="video" class="band" hidden>
+  <div class="wrap"><div class="video"></div></div>
+</section>
+
 <!-- MISSION -->
 <section id="mission" class="band mission">
   <div class="wrap">
@@ -73,11 +78,11 @@
 <section id="sar" class="feature">
   <div class="wrap cols">
     <h2>Built for search and rescue</h2>
-    <p class="lead">The research aircraft has flown. Kestrel SAR, not yet built, adds two cameras, live video and a larger battery.</p>
+    <p class="lead">The research aircraft has flown. Kestrel SAR, not yet built, adds two cameras, live video and a larger battery. We haven't found another tailless aircraft built for this at $2,000.</p>
   </div>
   <figure>
     <img class="sarpic" src="images/sar.jpg" width="1600" height="1200" alt="Render of the red Kestrel SAR with four lift motors, flying over open fields">
-    <figcaption class="wrap">Concept render, shown with the optional VTOL kit</figcaption>
+    <figcaption class="wrap">Concept render, shown with the optional vertical takeoff (VTOL) kit</figcaption>
   </figure>
   <div class="wrap cols specs">
     <table class="compare">
@@ -152,8 +157,7 @@
       <h3 id="verdict"></h3>
       <div>
         <p class="lead">Speed has a cost: a person is in Kestrel's view for <span id="kview">2.4</span> seconds, against <span id="qview">4.1</span>. For a small area or a long hover, a multirotor is the better tool. Kestrel is for wide, open ground.</p>
-        <p class="lead">From 60 m, the camera can recognize a person but not identify one, so a second look matters.</p>
-        <p class="note">Includes flying out and back and two-minute battery swaps. The VTOL version's 60–80 minutes leaves little margin here. <a href="sources.html#estimates">How we estimated</a></p>
+        <p class="note">From 60 m, the camera can recognize a person but not identify one. Times include flying out and back and two-minute battery swaps. The VTOL version's 60–80 minutes leaves little margin here. <a href="sources.html#estimates">How we estimated</a></p>
       </div>
     </div>
   </div>
@@ -190,8 +194,6 @@
         <p class="note under">Real photo of the research aircraft, background removed. <button id="whole" type="button" hidden>Show whole aircraft</button></p>
       </div>
     </div>
-    <!-- VIDEO: put your YouTube ID in VIDEO_ID near the bottom of this file. The player stays hidden until then. -->
-    <div id="video" class="video" hidden></div>
   </div>
 </section>
 
@@ -226,8 +228,8 @@
 
     <h2 class="sub">Where we are</h2>
     <ol class="next">
-      <li><strong>Done</strong>Airframe built. Autopilot flights with the stabilizer on. Tailless design tested in the simulator.</li>
-      <li><strong>By June 2027</strong>Fit the cameras and battery, then measure real flight time.</li>
+      <li><strong>Done</strong>Airframe built and flown on autopilot, stabilizer on.</li>
+      <li><strong>By June 2027</strong>Fit the cameras and battery. Measure real flight time before any sale.</li>
       <li><strong>Summer 2027</strong>Club and farm trials, then a volunteer rescue team.</li>
       <li><strong>After Kestrel</strong>Shearwater, a more efficient blended-wing version.</li>
     </ol>
@@ -235,11 +237,10 @@
 
     <h3 class="sub">Risks, and what we do about them</h3>
     <dl class="risks">
-      <div><dt>Flight time</dt><dd>Still an estimate. We measure it before any sale.</dd></div>
-      <div><dt>Tailless flight</dt><dd>Launched without the stabilizer, but our tailless data is from the simulator. Full tailless flights come before any trial.</dd></div>
-      <div><dt>VTOL kit</dt><dd>Hover and transition are untested. It stays a concept until flown.</dd></div>
-      <div><dt>Spotting a person</dt><dd>In view for about 2.4 seconds. Trials must show an operator can catch it at 17 m/s.</dd></div>
-      <div><dt>Video link</dt><dd>Analog needs a radio license. A license-free digital link is the fallback.</dd></div>
+      <div><dt>Tailless flight</dt><dd>Launched without the stabilizer, but our data is from the simulator. Full flights come before any trial.</dd></div>
+      <div><dt>VTOL kit</dt><dd>Untested. It stays a concept until flown.</dd></div>
+      <div><dt>Spotting a person</dt><dd>Trials must show an operator can catch someone in 2.4 seconds.</dd></div>
+      <div><dt>Video link</dt><dd>Analog needs a radio license. The fallback is license-free digital.</dd></div>
     </dl>
   </div>
 </section>
@@ -249,23 +250,15 @@
   <div class="wrap">
     <div class="cols head">
       <h2>Priced for teams that buy their own gear</h2>
-      <p class="lead">Fixed-wing thermal drones already fly for 90 minutes or more, but cost tens of thousands of dollars. Kestrel is designed to match their flight time and camera for $2,000.</p>
+      <p class="lead">Fixed-wing thermal drones already fly for 90 minutes or more, but cost tens of thousands of dollars. Kestrel is designed to match their flight time and 640×512 thermal camera for $2,000.</p>
     </div>
     <!-- Bar widths are each price as a share of $112,750 -->
-    <div class="prices" role="img" aria-label="Prices to scale: Kestrel SAR $2,000 planned, AgEagle eBee X $22,000, thermal camera may cost extra, Autel Dragonfish Standard $112,750">
-      <div class="us" style="--w:1.77%"><p><b>$2,000</b> Kestrel SAR (planned)</p><i></i></div>
-      <div style="--w:19.51%"><p><b>$22,000</b> AgEagle eBee X (thermal camera may cost extra)</p><i></i></div>
-      <div style="--w:100%"><p><b>$112,750</b> Autel Dragonfish Standard</p><i></i></div>
+    <div class="prices">
+      <div class="us" style="--w:1.77%"><p><b>$2,000</b> <strong>Kestrel SAR (planned)</strong> <span>90–120 min (estimate). Hand or rail launch, vertical with the kit</span></p><i></i></div>
+      <div style="--w:19.51%"><p><b>$22,000</b> <strong>AgEagle eBee X</strong> <span>Up to 90 min. Hand launch. Thermal camera may cost extra</span></p><i></i></div>
+      <div style="--w:100%"><p><b>$112,750</b> <strong>Autel Dragonfish Standard</strong> <span>Up to 126 min. Vertical takeoff</span></p><i></i></div>
     </div>
-    <table class="compare">
-      <thead><tr><td></td><th scope="col">Kestrel SAR (planned)</th><th scope="col">AgEagle eBee X</th><th scope="col">Autel Dragonfish Standard</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Max flight time</th><td class="us">90–120 min (estimate)</td><td>90 min</td><td>126 min</td></tr>
-        <tr><th scope="row">Thermal camera</th><td class="us">640×512</td><td>640×512</td><td>640×512</td></tr>
-        <tr><th scope="row">Launch</th><td class="us">Hand, rail or VTOL kit</td><td>Hand</td><td>Vertical takeoff</td></tr>
-      </tbody>
-    </table>
-    <p class="note">The closest project we found is San Diego State's Ember Eye, a tailed student design, not for sale. <a href="sources.html">See sources</a>.</p>
+    <p class="note">The closest project we found is San Diego State's Ember Eye, a tailed student design, not for sale. The Autel EVO Lite 640T, a thermal multirotor, costs $3,359 and flies for up to 40 minutes. <a href="sources.html">See sources</a>.</p>
 
     <div class="cols head sub">
       <h2>Who buys it</h2>
@@ -277,7 +270,7 @@
       <li><b>$42M</b><span>Rough upper limit, if each bought one</span></li>
     </ul>
 
-    <p class="lead ask">We are seeking $20,000, mostly for parts for the first 10 aircraft and the machines to build them. The most we could sell in the first year is 50 aircraft: about $32,000 after parts, before labor, shipping, warranty and insurance.</p>
+    <p class="lead ask">We are seeking $20,000: $13,580 for parts for the first 10 aircraft, $4,650 for the machines to build them, and $1,770 for spares, shipping and marketing. The most we could sell in the first year is 50 aircraft: about $32,000 after parts, before labor, shipping, warranty and insurance.</p>
   </div>
 </section>
 
@@ -475,7 +468,7 @@
   if (VIDEO_ID) {
     const v = $('video'), b = $('hero2');
     v.hidden = false;
-    v.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${VIDEO_ID}" title="Kestrel innovation video" allowfullscreen></iframe>`;
+    v.querySelector('.video').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${VIDEO_ID}" title="Kestrel innovation video" allowfullscreen></iframe>`;
     b.href = '#video'; b.textContent = 'Watch video';
   }
 }
